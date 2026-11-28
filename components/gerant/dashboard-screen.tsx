@@ -241,8 +241,9 @@ export function DashboardScreen({
           <h2 id="sales-title" className="text-sm font-medium text-foreground">
             Ventes aujourd’hui
           </h2>
-          <p className="mt-2 whitespace-nowrap font-serif text-[2.1rem] font-semibold leading-none tabular-nums text-foreground min-[380px]:text-[2.6rem] sm:text-6xl">
-            {amount(sales.revenue)} <span className="text-xl font-medium min-[380px]:text-2xl sm:text-3xl">FCFA</span>
+          <p className={`mt-2 max-w-full font-serif font-semibold leading-none tabular-nums text-foreground ${amount(sales.revenue).length > 9 ? 'text-[1.7rem] min-[380px]:text-[2rem] sm:text-5xl' : 'text-[2.1rem] min-[380px]:text-[2.6rem] sm:text-6xl'}`}>
+            <span className="whitespace-nowrap">{amount(sales.revenue)}</span>{' '}
+            <span className="whitespace-nowrap text-xl font-medium min-[380px]:text-2xl sm:text-3xl">FCFA</span>
           </p>
           <p className="mt-3">
             <Dots delta={sales.change} />
@@ -267,8 +268,9 @@ export function DashboardScreen({
           <span className="text-[11px] text-foreground/75 sm:text-xs">{occupancy}% d’occupation</span>
         </Metric>
         <Metric icon={ShoppingCart} iconClass="bg-ember-deep" label="Panier moyen" onOpen={canViewReports ? () => onNavigate('rapports') : undefined}>
-          <span className="whitespace-nowrap font-serif text-[1.2rem] font-semibold leading-none tabular-nums sm:text-4xl">
-            {amount(sales.average)} <span className="text-[10px] font-medium sm:text-xl">FCFA</span>
+          <span className="min-w-0 max-w-full break-words font-serif text-[1.2rem] font-semibold leading-none tabular-nums sm:text-4xl">
+            <span className="whitespace-nowrap">{amount(sales.average)}</span>{' '}
+            <span className="whitespace-nowrap text-[10px] font-medium sm:text-xl">FCFA</span>
           </span>
           <Dots delta={sales.averageChange} />
         </Metric>
