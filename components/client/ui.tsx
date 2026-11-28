@@ -15,11 +15,15 @@ export const outlineAction =
 export const roundButton =
   'inline-flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-md shadow-black/10 transition-colors hover:text-ember focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ember/35'
 
-export function DishImage({ dish, sizes, className }: { dish: ClientDish; sizes: string; className?: string }) {
+/**
+ * Photo d'un plat. `fit="cover"` (défaut) remplit le cadre et peut rogner l'image (listes, vignettes).
+ * `fit="contain"` montre la photo entière, sans rognage (fiche du plat) : les bords restent sur fond crème.
+ */
+export function DishImage({ dish, sizes, className, fit = 'cover' }: { dish: ClientDish; sizes: string; className?: string; fit?: 'cover' | 'contain' }) {
   if (dish.image) {
     return (
       <div className={cn('relative overflow-hidden bg-sand', className)}>
-        <Image src={dish.image} alt={dish.name} fill sizes={sizes} unoptimized={!dish.image.startsWith('/')} className="object-cover" />
+        <Image src={dish.image} alt={dish.name} fill sizes={sizes} unoptimized={!dish.image.startsWith('/')} className={fit === 'contain' ? 'object-contain' : 'object-cover'} />
       </div>
     )
   }
