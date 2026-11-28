@@ -64,7 +64,7 @@ export function DishScreen({
         >
           {dishes.map((d) => (
             <div key={d.id} role="listitem" className="w-full shrink-0 snap-center">
-              <DishImage dish={d.id === dish.id ? hero : d} sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:h-[32rem]" />
+              <DishImage dish={d.id === dish.id ? hero : d} fit="contain" sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:h-[32rem]" />
             </div>
           ))}
         </div>
@@ -137,7 +137,7 @@ export function DishScreen({
                     }`}
                   >
                     <input type="radio" name="variant" value={v.id} checked={selected} onChange={() => setVariantId(v.id)} className="sr-only" />
-                    <DishImage dish={{ ...dish, image: v.image ?? dish.image }} sizes="144px" className="aspect-[4/3] w-full rounded-none" />
+                    <DishImage dish={{ ...dish, image: v.image ?? dish.image }} fit="contain" sizes="144px" className="aspect-[4/3] w-full rounded-none" />
                     <span className="flex items-center justify-between gap-2 px-3 py-2">
                       <span className="min-w-0 break-words font-semibold leading-tight">{v.name}</span>
                       <span className="shrink-0 tabular-nums text-ember-deep">{fcfa(v.price)}</span>
