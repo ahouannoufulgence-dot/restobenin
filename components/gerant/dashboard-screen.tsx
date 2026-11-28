@@ -106,11 +106,11 @@ function Metric({
 }) {
   return (
     <Panel className="flex min-w-0 flex-col items-stretch gap-1.5 p-2.5 text-center sm:gap-2 sm:p-4">
-      <span className="flex items-center gap-1.5 text-left max-[359px]:flex-col max-[359px]:text-center sm:gap-2">
+      <span className="flex items-center gap-1.5 text-left max-[419px]:flex-col max-[419px]:text-center sm:gap-2">
         <span className={cn('inline-flex size-7 shrink-0 items-center justify-center rounded-full text-primary-foreground sm:size-9', iconClass)}>
           <Icon className="size-4 sm:size-[1.15rem]" aria-hidden="true" />
         </span>
-        <span className="min-w-0 text-[10px] font-medium leading-tight text-foreground sm:text-sm">{label}</span>
+        <span className="min-w-0 break-words text-[10px] font-medium leading-tight text-foreground sm:text-sm">{label}</span>
       </span>
       <div className="flex flex-1 flex-col items-center justify-center gap-0.5">{children}</div>
       {onOpen && (
