@@ -58,7 +58,7 @@ export function BottomNav({ current, onNavigate, badges, canView, canCreateOrder
           onClick={() => onNavigate(view)}
           aria-current={isActive ? 'page' : undefined}
           className={cn(
-            'relative flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl px-0.5 pb-2 pt-2.5 text-[10px] font-medium leading-tight min-[380px]:text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ember/30',
+            'relative flex w-full min-w-0 flex-col items-center gap-1 rounded-2xl px-0.5 pb-2 pt-2.5 text-[9px] font-medium leading-tight min-[360px]:text-[10px] min-[380px]:text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-inset focus-visible:ring-ember/30',
             isActive ? 'text-ember-deep' : 'text-[#8a7662] hover:text-foreground',
           )}
         >
@@ -90,7 +90,7 @@ export function BottomNav({ current, onNavigate, badges, canView, canCreateOrder
             onClick={onNewOrder}
             className="-mt-6 flex w-full min-w-0 flex-col items-center gap-1 pb-2 text-[10px] font-medium leading-tight text-foreground focus-visible:outline-none min-[380px]:text-[11px]"
           >
-            <span className="inline-flex size-14 items-center justify-center rounded-full min-[380px]:size-16 bg-gradient-to-b from-ember to-ember-deep text-primary-foreground shadow-lg shadow-ember-deep/40 ring-4 ring-card">
+            <span className="inline-flex size-12 items-center justify-center rounded-full min-[360px]:size-14 min-[380px]:size-16 bg-gradient-to-b from-ember to-ember-deep text-primary-foreground shadow-lg shadow-ember-deep/40 ring-2 ring-card min-[360px]:ring-4">
               <ScanLine className="size-8" strokeWidth={1.75} aria-hidden="true" />
             </span>
             <span className="max-w-[4.5rem] text-center">Nouvelle commande</span>
