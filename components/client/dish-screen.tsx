@@ -64,7 +64,7 @@ export function DishScreen({
         >
           {dishes.map((d) => (
             <div key={d.id} role="listitem" className="w-full shrink-0 snap-center">
-              <DishImage dish={d.id === dish.id ? hero : d} fit="contain" sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:h-[32rem]" />
+              <DishImage dish={d.id === dish.id ? hero : d} fit="contain" sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:h-auto lg:aspect-[4/3]" />
             </div>
           ))}
         </div>

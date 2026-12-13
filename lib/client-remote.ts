@@ -51,9 +51,14 @@ function mapMenu(raw: any): MenuState {
       category: m.category as Category,
       image: publicUrl(m.image_path),
       available: !!m.available,
-      rating: 0,
-      reviewCount: 0,
-      reviews: [],
+      rating: Number(m.rating ?? 0),
+      reviewCount: Number(m.review_count ?? 0),
+      reviews: ((Array.isArray(m.reviews) ? m.reviews : []) as any[]).map((r) => ({
+        author: 'Client',
+        date: r.created_at ? new Date(r.created_at).toLocaleDateString('fr-FR') : '',
+        rating: Number(r.rating),
+        text: r.comment ?? '',
+      })),
       // Tailles / variétés : chacune avec sa photo (la photo du plat sert de repli).
       variants: ((Array.isArray(m.variants) ? m.variants : []) as any[]).map((v) => ({
         id: v.id,
