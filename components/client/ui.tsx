@@ -16,10 +16,19 @@ export const roundButton =
   'inline-flex size-10 items-center justify-center rounded-full bg-card text-foreground shadow-md shadow-black/10 transition-colors hover:text-ember focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ember/35'
 
 /**
- * Photo d'un plat. `fit="cover"` (défaut) remplit le cadre et peut rogner l'image (listes, vignettes).
- * `fit="contain"` montre la photo entière, sans rognage (fiche du plat) : les bords restent sur fond crème.
+ * Photo d'un plat.
+ *  - `fit="cover"` (défaut) remplit le cadre et peut rogner l'image (listes, vignettes).
+ *  - `fit="contain"` montre la photo entière dans un cadre (bords sur fond crème).
+ *  - `fit="natural"` : la photo entière, à ses proportions d'origine, SANS cadre : sa hauteur suit sa largeur
+ *    (fiche du plat). `className` ne sert alors que pour l'image de remplacement quand le plat n'a pas de photo.
  */
-export function DishImage({ dish, sizes, className, fit = 'cover' }: { dish: ClientDish; sizes: string; className?: string; fit?: 'cover' | 'contain' }) {
+export function DishImage({ dish, sizes, className, fit = 'cover' }: { dish: ClientDish; sizes: string; className?: string; fit?: 'cover' | 'contain' | 'natural' }) {
+  if (dish.image && fit === 'natural') {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={dish.image} alt={dish.name} sizes={sizes} decoding="async" className="block h-auto w-full" />
+    )
+  }
   if (dish.image) {
     return (
       <div className={cn('relative overflow-hidden bg-sand', className)}>

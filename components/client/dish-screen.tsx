@@ -54,7 +54,7 @@ export function DishScreen({
           ref={rail}
           role="list"
           aria-label="Parcourir les plats"
-          className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onScroll={(e) => {
             const el = e.currentTarget
             const i = Math.round(el.scrollLeft / Math.max(1, el.clientWidth))
@@ -64,7 +64,7 @@ export function DishScreen({
         >
           {dishes.map((d) => (
             <div key={d.id} role="listitem" className="w-full shrink-0 snap-center">
-              <DishImage dish={d.id === dish.id ? hero : d} fit="contain" sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:h-auto lg:aspect-[4/3]" />
+              <DishImage dish={d.id === dish.id ? hero : d} fit="natural" sizes="(min-width: 448px) 448px, 100vw" className="h-72 w-full md:h-96 lg:aspect-[4/3]" />
             </div>
           ))}
         </div>
